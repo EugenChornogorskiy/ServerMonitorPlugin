@@ -28,7 +28,6 @@ class CommandManagerTest {
     private final UUID playerId = UUID.randomUUID();
     @Test
     void authorizeCommandHandle() {
-        String message = "/authorize 1111";
         Player player = mock(Player.class);
         when(player.getUniqueId()).thenReturn(playerId);
         when(sender.authorizeAccount(playerId, "1111"))
@@ -39,7 +38,7 @@ class CommandManagerTest {
         try (MockedStatic<Bukkit> bukkit = mockStatic(Bukkit.class)) {
             bukkit.when(Bukkit::getScheduler).thenReturn(scheduler);
 
-            commandManager.handleCommand(message, player);
+            commandManager.authorize(player,"1111");
 
             ArgumentCaptor<Runnable> captor = ArgumentCaptor.forClass(Runnable.class);
             verify(scheduler).runTask(eq(plugin), captor.capture());
@@ -51,7 +50,6 @@ class CommandManagerTest {
     }
     @Test
     void authorizeCommandHandleFailure() {
-        String message = "/authorize 1111";
         Player player = mock(Player.class);
         when(player.getUniqueId()).thenReturn(playerId);
         when(sender.authorizeAccount(playerId, "1111"))
@@ -62,7 +60,7 @@ class CommandManagerTest {
         try (MockedStatic<Bukkit> bukkit = mockStatic(Bukkit.class)) {
             bukkit.when(Bukkit::getScheduler).thenReturn(scheduler);
 
-            commandManager.handleCommand(message, player);
+            commandManager.authorize(player,"1111");
 
             ArgumentCaptor<Runnable> captor = ArgumentCaptor.forClass(Runnable.class);
             verify(scheduler).runTask(eq(plugin), captor.capture());
@@ -70,13 +68,5 @@ class CommandManagerTest {
             captor.getValue().run();
             verify(player).sendMessage(Component.text("Server error", NamedTextColor.RED));
         }
-    }
-
-    @Test
-    void authorizeCommandHandleInvalidAmountArguments() {
-        String message = "/authorize 1111 1313";
-        Player player = mock (Player.class);
-        commandManager.handleCommand(message,player);
-        verify(player).sendMessage("Invalid arguments amount");
     }
 }

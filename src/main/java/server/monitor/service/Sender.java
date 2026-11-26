@@ -14,6 +14,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
@@ -117,9 +118,16 @@ public class Sender {
     public record Tasks (Map<UUID,Task> tasks) { }
     public record TaskStatus(UUID id, boolean success) {}
     public record AuthorizationMessage(UUID id, String code) {}
-    public record GetPurchaseMessage(UUID id, String code) {}
     public record PurchaseItem (String material, int amount) { }
-    public record Purchase (long id,List<PurchaseItem> items) { }
+    public record Privilege (PrivilegeType type, Instant duration) {
+        public enum PrivilegeType {
+            NONE,
+            PREMIUM,
+            GOD,
+            ADMIN
+        }
+    }
+    public record Purchase (long id,List<PurchaseItem> items,List<Privilege> privileges) { }
     public record Response<T> (Status status, T data) {
         public enum Status {
             OK,

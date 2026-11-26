@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 
 class TaskManagerTest {
-    private  TaskManager taskManager;
+    private TaskManager taskManager;
     private final Sender sender = mock(Sender.class);
     private final UUID playerId = UUID.randomUUID();
     private final UUID taskId = UUID.randomUUID();

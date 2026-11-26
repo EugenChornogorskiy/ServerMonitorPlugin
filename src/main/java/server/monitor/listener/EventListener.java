@@ -9,8 +9,6 @@ import server.monitor.command.CommandManager;
 import server.monitor.model.PlayerManager;
 import server.monitor.service.TaskManager;
 
-import java.util.Set;
-
 public class EventListener implements org.bukkit.event.Listener {
     private final PlayerManager playerManager;
     private final TaskManager taskManager;
@@ -54,14 +52,5 @@ public class EventListener implements org.bukkit.event.Listener {
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {
         playerManager.removePlayer(event.getPlayer().getUniqueId());
-    }
-    @EventHandler
-    public void onPlayerCommandPreprocess (PlayerCommandPreprocessEvent event) {
-        String message = event.getMessage();
-        String command = message.substring(1).split(" ")[0].toLowerCase();
-        Set<String> WATCHED = Set.of("authorize","get");
-        if (WATCHED.contains(command)) {
-            commandManager.handleCommand(message,event.getPlayer());
-        }
     }
 }

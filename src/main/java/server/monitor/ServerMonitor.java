@@ -1,4 +1,5 @@
 package server.monitor;
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import org.bukkit.Bukkit;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -18,6 +19,8 @@ public class ServerMonitor extends JavaPlugin implements Listener {
         TaskManager taskManager = new TaskManager(playerManager);
         Sender sender = new Sender(getConfig().getString("url"),getConfig().getString("api-key"), taskManager, this,logger);
         CommandManager commandManager = new CommandManager(sender,this,logger,playerManager);
+        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS,
+                event -> commandManager.registerCommands(event.registrar()));
         getServer().getPluginManager().registerEvents(new EventListener(playerManager,taskManager,commandManager), this);
         Bukkit.getScheduler().runTaskTimer(this, () -> {
             sender.send("/api/player/set", playerManager.getPlayers());

@@ -1,5 +1,10 @@
 package server.monitor.command;
 
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.tree.LiteralCommandNode;
+import io.papermc.paper.command.brigadier.CommandSourceStack;
+import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -13,6 +18,7 @@ import server.monitor.service.Sender;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BiConsumer;
 
 
 public class CommandManager {
@@ -26,18 +32,25 @@ public class CommandManager {
         this.logger = logger;
         this.playerManager = playerManager;
     }
+    public void registerCommands(Commands commands) {
+        commands.register(playerCommand("authorize", "code", this::authorize),
+                "Link your account using a code from the website");
+        commands.register(playerCommand("get", "code", this::getPurchase),
+                "Receive a purchase using its code");
+    }
 
-    public void handleCommand(String command, Player player) {
-        String[] words = command.split(" ");
-        if(words.length != 2) {
-            player.sendMessage("Invalid arguments amount");
-        }
-        if(words[0].equals("/authorize")) {
-            authorize(player,words[1]);
-        }
-        if(words[0].equals("/get")) {
-            getPurchase(player,words[1]);
-        }
+    private LiteralCommandNode<CommandSourceStack> playerCommand(String name, String argument, BiConsumer<Player, String> action) {
+        return Commands.literal(name)
+                .then(Commands.argument(argument, StringArgumentType.word())
+                        .executes(ctx -> {
+                            if (!(ctx.getSource().getExecutor() instanceof Player player)) {
+                                ctx.getSource().getSender().sendMessage(Component.text("Only players can use this command", NamedTextColor.RED));
+                                return 0;
+                            }
+                            action.accept(player, StringArgumentType.getString(ctx, argument));
+                            return Command.SINGLE_SUCCESS;
+                        }))
+                .build();
     }
     public void authorize(Player player, String code) {
         sender.authorizeAccount(player.getUniqueId(), code).thenAccept(response ->

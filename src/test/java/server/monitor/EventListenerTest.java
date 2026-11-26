@@ -100,13 +100,4 @@ public class EventListenerTest {
         eventListener.onPlayerMove(pme);
         verify(playerManager).updatePosition(playerId,0d,0d,0d);
     }
-    @Test
-    void playerCommandPreprocess() {
-        PlayerCommandPreprocessEvent pcpe = mock(PlayerCommandPreprocessEvent.class);
-        Player player = mock(Player.class);
-        when(pcpe.getPlayer()).thenReturn(player);
-        when(pcpe.getMessage()).thenReturn("/authorize 1111");
-        eventListener.onPlayerCommandPreprocess(pcpe);
-        verify(commandManager).handleCommand("/authorize 1111",player);
-    }
 }
