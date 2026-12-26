@@ -1,7 +1,9 @@
-package server.monitor.model;
+package server.monitor.service;
 
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import server.monitor.model.Item;
+import server.monitor.model.Player;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;

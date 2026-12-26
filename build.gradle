@@ -18,13 +18,16 @@ repositories {
 }
 
 dependencies {
+    compileOnly 'io.papermc.paper:paper-api:26.3.build.272-stable'
+    compileOnly 'net.luckperms:api:5.4'
+
     testImplementation libs.junit.jupiter
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    testImplementation 'io.papermc.paper:paper-api:26.3.build.200-stable'
+    testImplementation 'io.papermc.paper:paper-api:26.3.build.272-stable'
+    testImplementation 'org.mockbukkit.mockbukkit:mockbukkit-v26.3:4.131.0'
     testImplementation 'org.mockito:mockito-core:5.+'
+    testImplementation 'net.luckperms:api:5.4'
     testImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
-    testImplementation 'org.mockbukkit.mockbukkit:mockbukkit-v26.3:4.+'
-    compileOnly 'io.papermc.paper:paper-api:26.3.build.+'
 }
 
 java {
@@ -49,6 +52,7 @@ tasks {
     }
     finalizedBy jacocoTestReport
 }
+
 tasks.named('jacocoTestReport') {
     dependsOn test
     reports {

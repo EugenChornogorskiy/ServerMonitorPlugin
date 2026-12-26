@@ -5,8 +5,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.*;
-import server.monitor.command.CommandManager;
-import server.monitor.model.PlayerManager;
+import server.monitor.service.CommandManager;
+import server.monitor.service.PlayerManager;
 import server.monitor.service.TaskManager;
 
 public class EventListener implements org.bukkit.event.Listener {

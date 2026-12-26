@@ -1,3 +1,5 @@
 url: "http://localhost:3001"
-api-key: "mykey"
 log-file: "ServerMonitorLogs"
+keycloak-clientId: "server-monitor-plugin"
+keycloak-secret: "plugin-dev-secret"
+keycloak-realm: "http://localhost:8180/realms/server-monitor"

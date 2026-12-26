@@ -5,7 +5,7 @@ import org.bukkit.inventory.PlayerInventory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import server.monitor.model.Item;
-import server.monitor.model.PlayerManager;
+import server.monitor.service.PlayerManager;
 import server.monitor.model.Player;
 
 import java.util.List;

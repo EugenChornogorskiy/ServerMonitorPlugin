@@ -1,4 +1,4 @@
-package server.monitor.service;
+package server.monitor.model;
 
 import java.util.Map;
 import java.util.UUID;

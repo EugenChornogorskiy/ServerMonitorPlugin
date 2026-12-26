@@ -2,6 +2,7 @@ package server.monitor;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.luckperms.api.LuckPerms;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -9,10 +10,10 @@ import org.bukkit.scheduler.BukkitScheduler;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.MockedStatic;
-import server.monitor.command.CommandManager;
+import server.monitor.service.CommandManager;
 import server.monitor.logging.Logger;
-import server.monitor.model.PlayerManager;
-import server.monitor.service.Sender;
+import server.monitor.service.PlayerManager;
+import server.monitor.sender.Sender;
 
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -24,13 +25,15 @@ class CommandManagerTest {
     private final Sender sender = mock(Sender.class);
     private final PlayerManager playerManager = mock(PlayerManager.class);
     private final Logger logger = mock(Logger.class);
-    private final CommandManager commandManager = new CommandManager(sender,plugin,logger,playerManager);
+    private final LuckPerms luckPerms = mock(LuckPerms.class);
+    private final CommandManager commandManager = new CommandManager(sender,plugin,logger,playerManager,luckPerms);
     private final UUID playerId = UUID.randomUUID();
     @Test
     void authorizeCommandHandle() {
         Player player = mock(Player.class);
         when(player.getUniqueId()).thenReturn(playerId);
-        when(sender.authorizeAccount(playerId, "1111"))
+        when(player.getName()).thenReturn("Riven");
+        when(sender.authorizeAccount(playerId, "1111","Riven"))
                 .thenReturn(CompletableFuture.completedFuture(new Sender.Response<>(Sender.Response.Status.OK,true)));
 
         BukkitScheduler scheduler = mock(BukkitScheduler.class);
@@ -52,7 +55,8 @@ class CommandManagerTest {
     void authorizeCommandHandleFailure() {
         Player player = mock(Player.class);
         when(player.getUniqueId()).thenReturn(playerId);
-        when(sender.authorizeAccount(playerId, "1111"))
+        when(player.getName()).thenReturn("Riven");
+        when(sender.authorizeAccount(playerId, "1111","Riven"))
                 .thenReturn(CompletableFuture.completedFuture(new Sender.Response<>(Sender.Response.Status.SERVER_ERROR,false)));
 
         BukkitScheduler scheduler = mock(BukkitScheduler.class);

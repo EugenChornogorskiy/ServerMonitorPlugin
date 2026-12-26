@@ -7,13 +7,11 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.PlayerInventory;
 import org.junit.jupiter.api.Test;
-import server.monitor.command.CommandManager;
+import server.monitor.service.CommandManager;
 import server.monitor.listener.EventListener;
-import server.monitor.model.PlayerManager;
-import server.monitor.service.Task;
+import server.monitor.service.PlayerManager;
 import server.monitor.service.TaskManager;
 
-import java.util.Map;
 import java.util.UUID;
 
 import static org.mockito.Mockito.*;

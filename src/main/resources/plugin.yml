@@ -3,3 +3,4 @@ version: '0.4'
 main: server.monitor.ServerMonitor
 description: A Paper plugin showcase
 api-version: '26.3'
+depend: [LuckPerms]
